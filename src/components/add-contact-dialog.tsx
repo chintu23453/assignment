@@ -24,7 +24,7 @@ export function AddContactDialog() {
           Add Contact
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] bg-background/80 backdrop-blur-lg border-white/10">
         <DialogHeader>
           <DialogTitle className="font-headline text-2xl flex items-center gap-2">
             <UserPlus className="h-6 w-6 text-primary" />

@@ -48,7 +48,7 @@ export function ContactCard({ contact }: { contact: Contact }) {
 
   return (
     <Card 
-      className="group w-full animate-in fade-in-0 scale-95 duration-500 ease-out bg-white/5 border-white/10 rounded-2xl overflow-hidden relative transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20"
+      className="group w-full animate-in fade-in-0 scale-95 duration-500 ease-out bg-white/5 border border-white/10 rounded-2xl overflow-hidden relative transition-all hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30"
     >
       <div className="absolute inset-0 transition-all duration-500 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-primary/10 to-transparent" />
       <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left relative">

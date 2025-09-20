@@ -27,7 +27,7 @@ export function SearchInput() {
       <Input
         type="search"
         placeholder="Search contacts..."
-        className="h-12 w-full rounded-lg border-white/10 bg-white/5 pl-12 text-base md:w-[250px] lg:w-[350px] focus:bg-white/10 focus:ring-primary"
+        className="h-12 w-full rounded-lg border-white/10 bg-background/50 pl-12 text-base md:w-[250px] lg:w-[350px] focus:bg-background/70 focus:ring-primary"
         onChange={(e) => handleSearch(e.target.value)}
         defaultValue={searchParams.get('q')?.toString()}
       />

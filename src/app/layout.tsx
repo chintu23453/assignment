@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full dark">
       <body className={cn(
-        'min-h-screen bg-gradient-to-br from-background to-slate-900 font-body antialiased',
+        'min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black font-body antialiased',
         fontBody.variable
       )}>
         <div className="relative flex min-h-screen flex-col">
