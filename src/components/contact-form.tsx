@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 import { addContact } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -21,7 +21,7 @@ function SubmitButton() {
 }
 
 export function ContactForm() {
-  const [state, dispatch] = useFormState(addContact, { message: null, errors: null });
+  const [state, dispatch] = useActionState(addContact, { message: null, errors: null });
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
 
