@@ -48,12 +48,12 @@ export function ContactCard({ contact }: { contact: Contact }) {
 
   return (
     <Card 
-      className="group w-full animate-in fade-in-0 zoom-in-95 duration-300 ease-out bg-white/5 border-white/10 rounded-2xl overflow-hidden relative transition-all hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20"
+      className="group w-full animate-in fade-in-0 scale-95 duration-500 ease-out bg-white/5 border-white/10 rounded-2xl overflow-hidden relative transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20"
     >
       <div className="absolute inset-0 transition-all duration-500 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-primary/10 to-transparent" />
       <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left relative">
-        <Avatar className="h-20 w-20 text-2xl border-4 border-background ring-2 ring-primary/50">
-           <AvatarImage src={`https://api.dicebear.com/8.x/initials/svg?seed=${contact.name}`} alt={contact.name} />
+        <Avatar className="h-20 w-20 text-2xl border-4 border-background ring-2 ring-primary/50 transition-transform duration-300 group-hover:scale-110">
+           <AvatarImage src={`https://api.dicebear.com/8.x/persona/svg?seed=${contact.email}`} alt={contact.name} />
           <AvatarFallback className="bg-primary/10 text-primary font-bold">{initials}</AvatarFallback>
         </Avatar>
 
