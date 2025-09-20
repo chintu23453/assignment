@@ -15,9 +15,6 @@ const fontBody = Inter({
 export const metadata: Metadata = {
   title: 'ContactSync',
   description: 'Your friendly neighborhood contact manager.',
-  icons: {
-    icon: 'data:;base64,iVBORw0KGgo=',
-  }
 };
 
 export default function RootLayout({
