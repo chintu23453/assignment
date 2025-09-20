@@ -2,18 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
-import { Inter, Lexend } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { AppHeader } from '@/components/app-header';
-
-const fontHeadline = Lexend({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-headline',
-});
 
 const fontBody = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-body',
 });
 
@@ -28,10 +22,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="h-full dark">
       <body className={cn(
-        'min-h-screen bg-background font-body antialiased',
-        fontHeadline.variable,
+        'min-h-screen bg-gradient-to-br from-background to-slate-900 font-body antialiased',
         fontBody.variable
       )}>
         <div className="relative flex min-h-screen flex-col">

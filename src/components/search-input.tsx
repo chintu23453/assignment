@@ -23,11 +23,11 @@ export function SearchInput() {
 
   return (
     <div className="relative">
-      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
       <Input
         type="search"
         placeholder="Search contacts..."
-        className="w-full rounded-lg bg-background pl-9 md:w-[200px] lg:w-[320px]"
+        className="h-12 w-full rounded-lg border-white/10 bg-white/5 pl-12 text-base md:w-[250px] lg:w-[350px] focus:bg-white/10 focus:ring-primary"
         onChange={(e) => handleSearch(e.target.value)}
         defaultValue={searchParams.get('q')?.toString()}
       />
