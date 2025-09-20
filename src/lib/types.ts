@@ -5,3 +5,7 @@ export type Contact = {
   phone: string;
   createdAt: Date;
 };
+
+export type ContactFormProps = {
+  setOpen?: (open: boolean) => void;
+};

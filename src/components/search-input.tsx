@@ -1,0 +1,36 @@
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useDebouncedCallback } from 'use-debounce';
+import { Input } from "@/components/ui/input";
+import { Search } from 'lucide-react';
+
+export function SearchInput() {
+  const searchParams = useSearchParams();
+  const { replace } = useRouter();
+  const pathname = usePathname();
+
+  const handleSearch = useDebouncedCallback((term: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', '1');
+    if (term) {
+      params.set('q', term);
+    } else {
+      params.delete('q');
+    }
+    replace(`${pathname}?${params.toString()}`);
+  }, 300);
+
+  return (
+    <div className="relative">
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        type="search"
+        placeholder="Search contacts..."
+        className="w-full rounded-lg bg-background pl-9 md:w-[200px] lg:w-[320px]"
+        onChange={(e) => handleSearch(e.target.value)}
+        defaultValue={searchParams.get('q')?.toString()}
+      />
+    </div>
+  );
+}
