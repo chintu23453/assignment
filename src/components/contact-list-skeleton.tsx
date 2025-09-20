@@ -3,10 +3,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export function ContactListSkeleton() {
   return (
-    <div className="flex-1 w-full flex items-center justify-start overflow-x-auto p-8 md:p-12">
-      <div className="flex gap-8">
-        {[...Array(3)].map((_, i) => (
-          <div key={i} className="w-[340px] h-[220px] sm:w-[400px] sm:h-[240px] shrink-0 rounded-3xl bg-white/5 border border-white/10 p-6">
+    <div className="w-full p-8 md:p-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="w-[320px] h-[220px] shrink-0 rounded-3xl bg-white/5 border border-white/10 p-6">
             <div className="flex flex-col justify-between h-full">
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-4">

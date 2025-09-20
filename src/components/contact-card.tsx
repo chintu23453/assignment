@@ -74,7 +74,7 @@ export function ContactCard({ contact }: { contact: Contact }) {
   return (
     <div
       ref={cardRef}
-      className="group relative w-[340px] h-[220px] sm:w-[400px] sm:h-[240px] shrink-0 rounded-3xl transition-transform duration-300 ease-out"
+      className="group relative w-[340px] h-[220px] sm:w-[320px] sm:h-[220px] shrink-0 rounded-3xl transition-transform duration-300 ease-out"
       style={style}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}

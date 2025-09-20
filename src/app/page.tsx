@@ -15,7 +15,7 @@ export default async function Home({
 }) {
   const currentPage = Number(searchParams?.page) || 1;
   const query = searchParams?.q || '';
-  const pageSize = 10;
+  const pageSize = 12;
 
   return (
     <div className="flex-1 w-full">
