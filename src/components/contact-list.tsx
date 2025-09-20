@@ -15,8 +15,8 @@ export function ContactList({ contacts }: { contacts: Contact[] }) {
   }
   
   return (
-    <div className="flex-1 w-full flex items-center justify-start overflow-x-auto p-8 md:p-12">
-      <div className="flex gap-8">
+    <div className="w-full p-8 md:p-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
         {contacts.map((contact) => (
           <ContactCard key={contact.id} contact={contact} />
         ))}
