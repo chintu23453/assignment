@@ -19,9 +19,9 @@ export function AddContactDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="w-full justify-start">
+        <Button>
           <UserPlus />
-          Add New Contact
+          Add Contact
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">

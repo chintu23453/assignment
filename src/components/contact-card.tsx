@@ -50,8 +50,8 @@ export function ContactCard({ contact }: { contact: Contact }) {
     <Card 
       className="w-full transition-all duration-300 ease-out animate-in fade-in-0 zoom-in-95 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
     >
-      <CardContent className="p-4 flex items-center gap-4">
-        <Avatar className="h-12 w-12 text-lg">
+      <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <Avatar className="h-16 w-16 text-xl">
            <AvatarImage src={`https://api.dicebear.com/8.x/initials/svg?seed=${contact.name}`} alt={contact.name} />
           <AvatarFallback className="bg-primary/10 text-primary font-bold">{initials}</AvatarFallback>
         </Avatar>
@@ -60,7 +60,7 @@ export function ContactCard({ contact }: { contact: Contact }) {
           <div className="flex justify-between items-start">
             <div>
               <h3 className="font-headline text-lg font-semibold">{contact.name}</h3>
-              <p className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
+              <p className="flex items-center justify-center sm:justify-start gap-1.5 pt-1 text-xs text-muted-foreground">
                 <Calendar size={12} />Added on {format(new Date(contact.createdAt), "do MMM yyyy")}
               </p>
             </div>
@@ -88,11 +88,11 @@ export function ContactCard({ contact }: { contact: Contact }) {
           </div>
           
           <div className="mt-3 space-y-2 border-t pt-3">
-             <div className="flex items-center gap-3 text-sm text-muted-foreground">
+             <div className="flex items-center justify-center sm:justify-start gap-3 text-sm text-muted-foreground">
               <Mail className="h-4 w-4 flex-shrink-0 text-primary/70" />
               <a href={`mailto:${contact.email}`} className="truncate hover:text-primary transition-colors">{contact.email}</a>
             </div>
-            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center sm:justify-start gap-3 text-sm text-muted-foreground">
               <Phone className="h-4 w-4 flex-shrink-0 text-primary/70" />
               <a href={`tel:${contact.phone}`} className="truncate hover:text-primary transition-colors">{contact.phone}</a>
             </div>
