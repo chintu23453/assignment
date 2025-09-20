@@ -21,11 +21,22 @@ import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
+function stringToHslColor(str: string, s: number, l: number): string {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const h = hash % 360;
+  return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
 export function ContactCard({ contact }: { contact: Contact }) {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
   const [style, setStyle] = useState({});
+  const bgColor = stringToHslColor(contact.id, 20, 10);
+
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -79,7 +90,10 @@ export function ContactCard({ contact }: { contact: Contact }) {
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
-      <div className="absolute inset-0 rounded-3xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between transition-all duration-300 ease-out group-hover:border-primary/30">
+      <div 
+        className="absolute inset-0 rounded-3xl border border-white/10 p-6 flex flex-col justify-between transition-all duration-300 ease-out group-hover:border-primary/30"
+        style={{ backgroundColor: bgColor }}
+      >
         
         {/* Spotlight Effect */}
         <div 
