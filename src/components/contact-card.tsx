@@ -48,10 +48,10 @@ export function ContactCard({ contact }: { contact: Contact }) {
 
   return (
     <Card 
-      className="w-full transition-all duration-300 ease-out animate-in fade-in-0 zoom-in-95 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
+      className="w-full transition-all duration-300 ease-out animate-in fade-in-0 zoom-in-95 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-2 hover:border-primary/50"
     >
       <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-        <Avatar className="h-16 w-16 text-xl">
+        <Avatar className="h-16 w-16 text-xl border-4 border-background ring-2 ring-primary/50">
            <AvatarImage src={`https://api.dicebear.com/8.x/initials/svg?seed=${contact.name}`} alt={contact.name} />
           <AvatarFallback className="bg-primary/10 text-primary font-bold">{initials}</AvatarFallback>
         </Avatar>
