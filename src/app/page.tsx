@@ -1,3 +1,4 @@
+
 import { Suspense } from 'react';
 import { getContacts } from '@/lib/db';
 import { ContactList } from '@/components/contact-list';
@@ -17,7 +18,7 @@ export default async function Home({
   const pageSize = 10;
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+    <div className="flex-1 w-full">
       <Suspense key={`${currentPage}-${query}`} fallback={<ContactListSkeleton />}>
         <ContactsDataWrapper
           currentPage={currentPage}
@@ -40,12 +41,25 @@ async function ContactsDataWrapper({
 }) {
   const { contacts, hasMore } = await getContacts(currentPage, pageSize, query);
 
+  if (contacts.length === 0 && !query) {
+    return (
+       <div className="flex flex-col items-center justify-center h-full text-center p-8">
+        <h2 className="font-headline text-3xl font-bold text-white">Your Contact List is Empty</h2>
+        <p className="text-muted-foreground mt-4 max-w-md">
+          Start building your network by adding your first contact. Click the "Add Contact" button to begin.
+        </p>
+      </div>
+    )
+  }
+
   return (
-    <>
+    <div className="w-full h-full flex flex-col">
       <ContactList contacts={contacts} />
       {(currentPage > 1 || hasMore) && (
-        <PaginationControls hasMore={hasMore} currentPage={currentPage} />
+        <div className="py-8">
+          <PaginationControls hasMore={hasMore} currentPage={currentPage} />
+        </div>
       )}
-    </>
+    </div>
   );
 }

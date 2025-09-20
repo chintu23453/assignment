@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -29,7 +30,7 @@ export default function RootLayout({
       )}>
         <div className="relative flex min-h-screen flex-col">
           <AppHeader />
-          <main className="flex-1">
+          <main className="flex-1 flex flex-col">
             {children}
           </main>
         </div>
