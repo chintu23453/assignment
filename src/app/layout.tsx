@@ -83,8 +83,7 @@ export default function RootLayout({
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset className="z-0">
-             <div className="absolute top-0 left-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <SidebarInset className="z-20">
             <AppHeader />
             {children}
           </SidebarInset>
