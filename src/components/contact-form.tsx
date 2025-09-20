@@ -8,20 +8,20 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, PlusCircle, UserPlus } from 'lucide-react';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" className="w-full" aria-disabled={pending}>
-      {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+    <Button type="submit" className="w-full" size="lg" aria-disabled={pending}>
+      {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlusCircle />}
       {pending ? 'Adding Contact...' : 'Add Contact'}
     </Button>
   );
 }
 
 export function ContactForm() {
-  const [state, dispatch] = useActionState(addContact, { message: null, errors: null });
+  const [state, dispatch, isPending] = useActionState(addContact, { message: null, errors: null });
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
 
@@ -35,7 +35,7 @@ export function ContactForm() {
         });
       } else {
         toast({
-          className: "bg-accent text-accent-foreground",
+          className: "bg-accent text-accent-foreground border-0",
           title: 'Success!',
           description: state.message,
         });
@@ -45,13 +45,14 @@ export function ContactForm() {
   }, [state, toast]);
 
   return (
-    <Card className="w-full max-w-lg mx-auto shadow-md">
-      <CardHeader>
+    <Card className="w-full max-w-lg mx-auto shadow-xl shadow-primary/5 transition-transform duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10">
+      <CardHeader className="text-center">
+        <UserPlus className="mx-auto h-10 w-10 text-primary mb-2" />
         <CardTitle className="font-headline text-2xl">Add New Contact</CardTitle>
         <CardDescription>Enter the details below to save a new contact.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form ref={formRef} action={dispatch} className="space-y-4">
+        <form ref={formRef} action={dispatch} className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="name">Name</Label>
             <Input id="name" name="name" placeholder="John Doe" required aria-describedby="name-error" />
